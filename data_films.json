@@ -70,5 +70,29 @@
       "category": ""
     },
     "id": 3
+  },
+  {
+    "release_year": "2016",
+    "category_tags": [],
+    "main_scene": {
+      "title_ar": "readdy",
+      "title_en": "Ready Jet Go! - TV Series (2016 - 2019)",
+      "poster_url": "https://archive.org/services/img/RJGTVSeries",
+      "app_rating": 0.0
+    },
+    "details_scene": {
+      "description": "(All credits go to Kera Teevee) Ready Jet Go! is an animated educational children's television series produced by Wind Dancer Films . The series aired new episodes on PBS Kids from February 15, 2016 to May 6, 2019, although re-runs continue to this day. It was created by animator and Hey Arnold! creator Craig Bartlett , [2] and is produced in cooperation with NASA 's Jet Propulsion Laboratory . The show teaches science and astronomy. [3] The show is aimed at children ages 3 to 8. On August 17, 2016, PBS Kids announced the renewal of the series for a second season, which premiered on April 2, 2018. [4]",
+      "video_url": "https://archive.org/download/RJGTVSeries/Ready%20Jet%20Go!_%20One%20Small%20Step.mp4",
+      "credit": "PBS Kids",
+      "license": "PUBLIC-DOMAIN",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://archive.org/details/RJGTVSeries",
+      "audio_tracks": [],
+      "subtitle_tracks": [],
+      "background_url": "",
+      "duration_min": 0,
+      "category": ""
+    },
+    "id": 4
   }
 ]
