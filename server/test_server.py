@@ -111,6 +111,16 @@ with TestClient(main.app) as c2:
     ok = [c2.post("/hit", json={"slug": "x", "id": f"{i:016x}"}).status_code for i in range(130)]
     check("حد المعدل 429", 429 in ok)
 
+
+# ── ساعات التشغيل
+with TestClient(main.app) as cu:
+    check("usage يحتاج رمزاً", cu.get("/usage").status_code == 401)
+    j = cu.get("/usage", headers=A).json()
+    check("usage يعيد الشهر والحد وعدد التشغيلات", j["limit"] == 750 and j["starts"] >= 1 and "hours" in j)
+    cu.app.state.store._tick_at -= 60
+    cu.app.state.store.tick()
+    check("tick يضيف زمناً", cu.get("/usage", headers=A).json()["hours"] > 0)
+
 # ── فشل التحميل لا يمسح البيانات
 main.time.sleep = lambda s: None
 srv.shutdown()

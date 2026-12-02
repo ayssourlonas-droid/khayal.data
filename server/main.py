@@ -88,6 +88,11 @@ def fingerprint(app: str, typ: str, msg: str, stack: str) -> str:
     return hashlib.sha1(base.encode("utf-8")).hexdigest()[:12]
 
 
+# ساعات Render المجانية الشهرية (مشتركة بين كل خدماتك المجانية) وفترة حفظ عدّاد التشغيل
+FREE_HOURS = int(os.environ.get("FREE_HOURS") or 750)
+UP_SAVE_SECONDS = 3 * 3600
+
+
 class Settings:
     def __init__(self):
         e = os.environ.get
@@ -190,6 +195,10 @@ class Store:
         self.slugs = set()
         self.hit_ids = OrderedDict()   # لا يُحفظ: لتجاهل تكرار نفس الفتح
         self.last_saved = None
+        self.up = {}         # "YYYY-MM" → ثواني التشغيل الفعلي (الاستهلاك من ساعات Render المجانية)
+        self.starts = {}     # "YYYY-MM" → عدد مرات التشغيل (استيقاظ أو إعادة نشر)
+        self._tick_at = time.monotonic()
+        self._up_saved_at = time.monotonic()
 
     # ── تحميل وحفظ
     def load(self):
@@ -203,14 +212,19 @@ class Store:
         self.daily = data.get("daily", {})
         self.dev = {k: list(v) for k, v in data.get("dev", {}).items()}
         self.errors = data.get("errors", {})
+        self.up = {k: float(v) for k, v in data.get("up", {}).items()}
+        self.starts = {k: int(v) for k, v in data.get("starts", {}).items()}
         for day in self.plays.values():
             self.slugs.update(day.keys())
         log.info("حُمّلت اللقطة: %d جهاز، %d خطأ", len(self.dev), len(self.errors))
 
     def snapshot(self):
         self._prune()
+        for d in (self.up, self.starts):          # نحتفظ بآخر 12 شهراً فقط
+            for k in sorted(d)[:-12]:
+                del d[k]
         return {"v": SCHEMA, "saved": now_str(), "plays": self.plays, "daily": self.daily,
-                "dev": self.dev, "errors": self.errors}
+                "dev": self.dev, "errors": self.errors, "up": self.up, "starts": self.starts}
 
     def flush(self, force=False):
         with self.lock:
@@ -325,6 +339,34 @@ class Store:
             self.dirty = True
             return True
 
+
+    # ── ساعات التشغيل الفعلية (للمقارنة مع حد Render المجاني: 750 ساعة شهرياً لكل الخدمات المجانية)
+    def mark_start(self):
+        with self.lock:
+            m = utc_today().strftime("%Y-%m")
+            self.starts[m] = self.starts.get(m, 0) + 1
+            self._tick_at = time.monotonic()
+            self.dirty = True
+
+    def tick(self):
+        """يُستدعى كل ~30 ثانية: يضيف الزمن المنقضي إلى شهر اليوم. لا يُجبر الحفظ إلا كل UP_SAVE_SECONDS."""
+        now = time.monotonic()
+        with self.lock:
+            dt = max(0.0, min(now - self._tick_at, 120.0))
+            self._tick_at = now
+            m = utc_today().strftime("%Y-%m")
+            self.up[m] = round(self.up.get(m, 0.0) + dt, 1)
+            if now - self._up_saved_at >= UP_SAVE_SECONDS:
+                self._up_saved_at = now
+                self.dirty = True
+
+    def usage(self):
+        m = utc_today().strftime("%Y-%m")
+        with self.lock:
+            return {"month": m, "hours": round(self.up.get(m, 0.0) / 3600, 2), "limit": FREE_HOURS,
+                    "starts": self.starts.get(m, 0),
+                    "history": {k: round(v / 3600, 1) for k, v in sorted(self.up.items())}}
+
     # ── القراءة
     def stats(self, days: int):
         today = utc_today()
@@ -415,7 +457,14 @@ async def lifespan(app: FastAPI):
     if last is not None:
         raise RuntimeError(f"فشل تحميل اللقطة، أوقفتُ التشغيل كي لا أكتب فوقها: {last}")
     app.state.s, app.state.store, app.state.rl = s, store, RateLimiter(RATE_LIMIT)
+    store.mark_start()
     stop = threading.Event()
+
+    def ticker():
+        while not stop.wait(30):
+            store.tick()
+
+    threading.Thread(target=ticker, daemon=True).start()
 
     def loop():
         while not stop.wait(s.flush_seconds):
@@ -427,7 +476,8 @@ async def lifespan(app: FastAPI):
         yield
     finally:
         stop.set()
-        store.flush()
+        store.tick()
+        store.flush(force=True)
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -538,6 +588,16 @@ async def stats(req: Request):
     if not authed(req):
         return bad("unauthorized", 401)
     return JSONResponse(req.app.state.store.stats(_days(req, 30)))
+
+
+@app.get("/usage")
+async def usage(req: Request):
+    """ساعات تشغيل هذه الخدمة هذا الشهر (قياس فعلي من الخدمة نفسها). يقرؤها المتحكم."""
+    if not req.app.state.s.stats_token:
+        return bad("STATS_TOKEN غير مضبوط", 501)
+    if not authed(req):
+        return bad("unauthorized", 401)
+    return JSONResponse(req.app.state.store.usage())
 
 
 @app.get("/errors")
