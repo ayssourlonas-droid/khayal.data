@@ -118,5 +118,29 @@
       "category": ""
     },
     "id": 5
+  },
+  {
+    "release_year": "1940",
+    "category_tags": [],
+    "main_scene": {
+      "title_ar": "aaa",
+      "title_en": "His Girl Friday",
+      "poster_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/His_Girl_Friday.webm/500px-His_Girl_Friday.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "app_rating": 0.0
+    },
+    "details_scene": {
+      "description": "Hilarious romantic comedy film directed by Howard Hawks starring Cary Grant and Rosalind Russell . Hildy Johnson (Russell) is a rough and tumble reporter looking to get out of the news racket by marrying and becoming a house wife after her divorce from newspaper publisher Walter Burns (Grant). Just when she is about to leave town with her husband-to-be the still lovesick, Walter drafts her to cover one final breaking news sensation. Along with plenty of laughs and fast paced dialog, this film provides a witty and cynical look at the news business.",
+      "video_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/His_Girl_Friday.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Howard Hawks",
+      "license": "PUBLIC-DOMAIN",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHis_Girl_Friday.webm",
+      "audio_tracks": [],
+      "subtitle_tracks": [],
+      "background_url": "",
+      "duration_min": 0,
+      "category": ""
+    },
+    "id": 6
   }
 ]
