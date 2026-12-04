@@ -121,6 +121,35 @@ with TestClient(main.app) as cu:
     cu.app.state.store.tick()
     check("tick يضيف زمناً", cu.get("/usage", headers=A).json()["hours"] > 0)
 
+# ── التقييمات
+dev3 = "c" * 32
+with TestClient(main.app) as cr:
+    R = lambda **k: cr.post("/rate", json=k)
+    check("rate جهاز غير مسجل 403", R(id=dev3, item="g2", r=5).status_code == 403)
+    cr.post("/dev", json={"id": dev3, "v": "1"})
+    check("rate مدخلات سيئة 400", all(R(**k).status_code == 400 for k in (
+        {"id": dev1, "item": "g2", "r": 6}, {"id": dev1, "item": "g2", "r": 0}, {"id": dev1, "item": "g2", "r": True},
+        {"id": dev1, "item": "../x", "r": 3}, {"id": "bad", "item": "g2", "r": 3})))
+    j = R(id=dev1, item="g2", r=5).json()
+    check("أول تقييم: متوسط 5 لكن النتيجة المتوازنة 3.75", j["ok"] and j["n"] == 1 and j["avg"] == 5.0 and j["score"] == 3.75)
+    j = R(id=dev1, item="g2", r=1).json()
+    check("مرة واحدة لكل جهاز: الثاني يُرفض ويعيد تقييمه الأول", j["already"] and not j["ok"] and j["mine"] == 5 and j["n"] == 1)
+    R(id=dev2, item="g2", r=3); R(id=dev3, item="g2", r=4)
+    rt = cr.get("/ratings").json()
+    check("ratings: 3 أصوات، متوسط 4.0، متوازن 3.69", rt["items"]["g2"] == [3.69, 3, 4.0] and rt["gm"] == 3.5)
+    check("نفس الجهاز يقيّم عنصراً آخر (فيلم)", R(id=dev1, item="film_7", r=2).json()["ok"])
+    check("عنصر بلا أصوات لا يظهر", "g9" not in cr.get("/ratings").json()["items"])
+    check("flush التقييمات", cr.app.state.store.flush(force=True))
+    raw = FILES["stats/stats.json"][0].decode()
+    check("اللقطة لا تحوي المعرّف الخام للمقيِّم", dev1 not in raw and dev2 not in raw and dev3 not in raw)
+    codes = [R(id=dev1, item="g3", r=3).status_code for _ in range(45)]
+    check("حد التقييمات اليومي للعنوان 429", 429 in codes)
+
+with TestClient(main.app) as cr2:   # إعادة تشغيل: التقييمات والمنع من التكرار يعودان
+    check("التقييمات تعود بعد إعادة التشغيل", cr2.get("/ratings").json()["items"]["g2"] == [3.69, 3, 4.0])
+    j = cr2.post("/rate", json={"id": dev2, "item": "g2", "r": 1}).json()
+    check("منع التكرار يعمل بعد إعادة التشغيل", j["already"] and j["mine"] == 3)
+
 # ── فشل التحميل لا يمسح البيانات
 main.time.sleep = lambda s: None
 srv.shutdown()

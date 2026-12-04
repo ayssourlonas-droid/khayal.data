@@ -9,6 +9,8 @@
   GET  /stats?days=N                              ← للمتحكم (Bearer STATS_TOKEN)
   GET  /errors?days=N&all=0|1                     ← للمتحكم (Bearer STATS_TOKEN)
   POST /errors  {fp, action: resolve|reopen|delete} ← للمتحكم (Bearer STATS_TOKEN)
+  POST /rate    {id, item, r}                     ← تقييم 1..5 (مرة واحدة لكل جهاز لكل عنصر)
+  GET  /ratings                                   ← نتائج التقييم المحسوبة لكل الألعاب والأفلام (عام)
   GET  /health                                    ← للمنبّه (cron-job.org)
 
 التخزين: الحالة في الذاكرة، وتُحفظ كل FLUSH_SECONDS (إن تغيّرت) وعند الإيقاف في ملف JSON واحد
@@ -49,10 +51,17 @@ PLAYS_KEEP_DAYS = 400
 DAILY_KEEP_DAYS = 800
 ERRORS_KEEP_DAYS = 120
 RATE_LIMIT = 120          # طلب لكل دقيقة لكل عنوان IP (مشترك بين /hit و/dev و/err)
+MAX_RATE_ITEMS = 1500     # أقصى عدد عناصر (ألعاب وأفلام) يقبل التقييم
+MAX_VOTERS_PER_ITEM = 50_000
+VOTES_PER_IP_PER_DAY = 40  # حدّ تقييمات العنوان الواحد يومياً (يسمح بشبكة مشتركة، ويوقف الإغراق)
+PRIOR_VOTES = 5           # وزن «الرأي المسبق» في الحساب المتوازن (يعادل 5 أصوات)
+PRIOR_MEAN = 3.5          # المتوسط المسبق حين لا يكفي عدد الأصوات الكلي لتقدير المتوسط العام
+GLOBAL_MIN_VOTES = 100    # أقل عدد أصوات كلي نعتمد بعده المتوسط العام الفعلي بدل المسبق
 
 _HEX16 = re.compile(r"^[0-9a-f]{16}$")
 _HEX32 = re.compile(r"^[0-9a-f]{32}$")
 _SLUG = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+_ITEM = re.compile(r"^(g\d{1,9}|film_\d{1,9})$")
 _APP = re.compile(r"^[a-z0-9_-]{1,20}$")
 _VER = re.compile(r"^[\w.+-]{1,20}$")
 _URL = re.compile(r"https?://([^/\s]+)\S*")
@@ -192,6 +201,7 @@ class Store:
         self.daily = {}      # "YYYY-MM-DD" → {"active": n, "new": n}
         self.dev = {}        # بصمة → [أول يوم, آخر يوم, إصدار]  (الأيام أرقام: أيام منذ 1970-01-01)
         self.errors = {}     # fp → سجل الخطأ المجمَّع
+        self.rates = {}      # عنصر → {"c": [عدد 1★..5★], "v": {بصمة المقيِّم: التقييم}}
         self.slugs = set()
         self.hit_ids = OrderedDict()   # لا يُحفظ: لتجاهل تكرار نفس الفتح
         self.last_saved = None
@@ -214,6 +224,14 @@ class Store:
         self.errors = data.get("errors", {})
         self.up = {k: float(v) for k, v in data.get("up", {}).items()}
         self.starts = {k: int(v) for k, v in data.get("starts", {}).items()}
+        for item, rec in data.get("rates", {}).items():
+            try:
+                c = [max(0, int(x)) for x in rec["c"]][:5]
+                v = {str(k): int(x) for k, x in rec["v"].items() if int(x) in (1, 2, 3, 4, 5)}
+                if len(c) == 5 and _ITEM.match(item):
+                    self.rates[item] = {"c": c, "v": v}
+            except Exception:
+                log.warning("سجل تقييم تالف أُهمل: %s", item)
         for day in self.plays.values():
             self.slugs.update(day.keys())
         log.info("حُمّلت اللقطة: %d جهاز، %d خطأ", len(self.dev), len(self.errors))
@@ -224,7 +242,8 @@ class Store:
             for k in sorted(d)[:-12]:
                 del d[k]
         return {"v": SCHEMA, "saved": now_str(), "plays": self.plays, "daily": self.daily,
-                "dev": self.dev, "errors": self.errors, "up": self.up, "starts": self.starts}
+                "dev": self.dev, "errors": self.errors, "up": self.up, "starts": self.starts,
+                "rates": self.rates}
 
     def flush(self, force=False):
         with self.lock:
@@ -324,6 +343,59 @@ class Store:
                 if len(e["models"]) < MAX_MODELS_PER_ERROR:
                     e["models"].append([model, android, 1])
             self.dirty = True
+
+    # ── التقييمات
+    def _vhash(self, raw_id: str, item: str) -> str:
+        return hmac.new(self.s.hash_key.encode(), f"rate|{raw_id}|{item}".encode(), hashlib.sha256).hexdigest()[:12]
+
+    def _global_mean(self) -> float:
+        tot = sum(sum(r["c"]) for r in self.rates.values())
+        if tot < GLOBAL_MIN_VOTES:
+            return PRIOR_MEAN
+        return sum(sum((i + 1) * n for i, n in enumerate(r["c"])) for r in self.rates.values()) / tot
+
+    @staticmethod
+    def _summ(c, gm):
+        """المتوسط المتوازن (بايزي كما في IMDb): (m·C + مجموع النجوم) / (m + عدد الأصوات).
+        يمنع أن يقفز عمل بصوت واحد 5★ إلى القمة، ويقترب من المتوسط الحقيقي كلما زادت الأصوات."""
+        n = sum(c)
+        if n == 0:
+            return 0.0, 0, 0.0
+        s = sum((i + 1) * k for i, k in enumerate(c))
+        return round((PRIOR_VOTES * gm + s) / (PRIOR_VOTES + n), 2), n, round(s / n, 2)
+
+    def add_rate(self, raw_id: str, item: str, r: int):
+        """يرجع ("ok"|"already", تقييمه) أو ("device"|"full", 0) ثم نتيجة العنصر."""
+        h = self.hid(raw_id)
+        with self.lock:
+            if h not in self.dev:          # لا نقبل إلا جهازاً سجّل نفسه عبر /dev (يوقف تقييمات المعرّفات الوهمية)
+                return "device", 0, None
+            rec = self.rates.get(item)
+            if rec is None:
+                if len(self.rates) >= MAX_RATE_ITEMS:
+                    return "full", 0, None
+                rec = {"c": [0] * 5, "v": {}}
+                self.rates[item] = rec
+            vh = self._vhash(raw_id, item)
+            old = rec["v"].get(vh)
+            if old:
+                return "already", old, self._summ(rec["c"], self._global_mean())
+            if len(rec["v"]) >= MAX_VOTERS_PER_ITEM:
+                return "full", 0, None
+            rec["v"][vh] = r
+            rec["c"][r - 1] += 1
+            self.dirty = True
+            return "ok", r, self._summ(rec["c"], self._global_mean())
+
+    def ratings(self):
+        with self.lock:
+            gm = self._global_mean()
+            items = {}
+            for item, rec in self.rates.items():
+                score, n, avg = self._summ(rec["c"], gm)
+                if n:
+                    items[item] = [score, n, avg]
+            return {"v": 1, "gm": round(gm, 2), "items": items}
 
     def act_err(self, fp: str, action: str) -> bool:
         with self.lock:
@@ -457,6 +529,7 @@ async def lifespan(app: FastAPI):
     if last is not None:
         raise RuntimeError(f"فشل تحميل اللقطة، أوقفتُ التشغيل كي لا أكتب فوقها: {last}")
     app.state.s, app.state.store, app.state.rl = s, store, RateLimiter(RATE_LIMIT)
+    app.state.rl_vote = RateLimiter(VOTES_PER_IP_PER_DAY, 86400)
     store.mark_start()
     stop = threading.Event()
 
@@ -548,6 +621,34 @@ async def dev(req: Request):
     ver = ver if isinstance(ver, str) and _VER.match(ver) else ""
     req.app.state.store.add_dev(did, ver)
     return Response(status_code=204)
+
+
+@app.post("/rate")
+async def rate(req: Request):
+    if (g := guard(req)):
+        return g
+    if not req.app.state.rl_vote.allow(client_ip(req)):
+        return bad("too many ratings today", 429)
+    b = await read_json(req)
+    did, item, r = (b or {}).get("id"), (b or {}).get("item"), (b or {}).get("r")
+    if (not isinstance(did, str) or not _HEX32.match(did) or not isinstance(item, str) or not _ITEM.match(item)
+            or isinstance(r, bool) or not isinstance(r, int) or r not in (1, 2, 3, 4, 5)):
+        return bad()
+    state, mine, summ = req.app.state.store.add_rate(did, item, r)
+    if state == "device":
+        return bad("device", 403)
+    if state == "full":
+        return bad("full", 503)
+    score, n, avg = summ
+    return JSONResponse({"ok": state == "ok", "already": state == "already", "mine": mine,
+                         "score": score, "n": n, "avg": avg})
+
+
+@app.get("/ratings")
+async def ratings(req: Request):
+    if (g := guard(req)):
+        return g
+    return JSONResponse(req.app.state.store.ratings(), headers={"Cache-Control": "public, max-age=60"})
 
 
 @app.post("/err")
