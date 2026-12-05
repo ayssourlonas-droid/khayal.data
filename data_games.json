@@ -11,7 +11,13 @@
       "title_ar": "Mykonos Island Voxels",
       "title_en": "Mykonos Island Voxels",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/mykonos-island-voxels/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/mykonos-island-voxels/_cover.webp",
+      "ext_rating": 7.6,
+      "top_rating": 7.6,
+      "rating_src": {
+        "github_stars": 1072
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A browser-based isometric island builder with the soft, sun-bleached look of Mykonos. Vanilla ES modules, no bundler, mobile-friendly.",
@@ -39,7 +45,13 @@
       "title_ar": "Frogger",
       "title_en": "Frogger",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/frogger/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/frogger/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Classic-style Frogger you can customise: swap emoji, drop in your own drawings, or redesign the whole board from one config file.",
@@ -66,7 +78,13 @@
       "title_ar": "Drive Mad",
       "title_en": "Drive Mad",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/drive-mad/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/drive-mad/_cover.webp",
+      "ext_rating": 3.5,
+      "top_rating": 3.5,
+      "rating_src": {
+        "github_stars": 25
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "High-octane, dependency-free HTML5 arcade racing game (Canvas/WebGL) - keyboard, gamepad, and touch controls.",
@@ -93,7 +111,13 @@
       "title_ar": "offroadJS V2 Demo",
       "title_en": "offroadJS V2 Demo",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/offroadjs-v2-demo/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/offroadjs-v2-demo/_cover.webp",
+      "ext_rating": 1.9,
+      "top_rating": 1.9,
+      "rating_src": {
+        "github_stars": 5
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "offroadJS_v2 test repo",
@@ -120,7 +144,13 @@
       "title_ar": "Core Dump Game",
       "title_en": "Core Dump Game",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/core-dump-game/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/core-dump-game/_cover.webp",
+      "ext_rating": 1.2,
+      "top_rating": 1.2,
+      "rating_src": {
+        "github_stars": 2
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Hacker-themed marble shooter puzzle game: rotate a CPU cursor and clear chains of data packets before they reach /dev/null. Installable offline PWA built with React, TypeScript and Canvas 2D, with an optional online leaderboard.",
@@ -147,7 +177,13 @@
       "title_ar": "Swiposaur",
       "title_en": "Swiposaur",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/swiposaur/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/swiposaur/_cover.webp",
+      "ext_rating": 0.8,
+      "top_rating": 0.8,
+      "rating_src": {
+        "github_stars": 1
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "3D voxel dinosaur arcade runner in the browser. Swipe between three lanes, tail-whip critters to refill stamina, and chain the Primal Roar up to 16x. Built with React 19 and Three.js, procedural meshes and synthesized audio, for Digit7 Jam 2026.",
@@ -174,7 +210,13 @@
       "title_ar": "3D Runner Game",
       "title_en": "3D Runner Game",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/3d-runner-game/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/3d-runner-game/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Browser-based 3D endless runner game built with Three.js — dodge obstacles, chase high scores",
@@ -201,7 +243,13 @@
       "title_ar": "Escape Velocity",
       "title_en": "Escape Velocity",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/escape-velocity/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/escape-velocity/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Hand-drawn one-thumb speed game: hold to grab a planet, let go to fling, outrun the supernova. Made in 48h for Slapjam #2 (theme: Speed). Phaser 3, mobile portrait.",
@@ -255,7 +303,13 @@
       "title_ar": "Delta Strike",
       "title_en": "Delta Strike",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/delta-strike/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/delta-strike/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Retro vertical-scrolling river shooter for browser & mobile — vanilla JS + Canvas 2D, 100% offline PWA, zero build, zero dependencies. An original tribute to the 1982 river-shooter classic.",
@@ -282,7 +336,13 @@
       "title_ar": "Break2zero",
       "title_en": "Break2zero",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/break2zero/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/break2zero/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A retro brick-breaker you can play in your browser, on desktop or phone (plus the original Python version)",
@@ -309,7 +369,13 @@
       "title_ar": "SolitaireLib",
       "title_en": "SolitaireLib",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/solitairelib/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/solitairelib/_cover.webp",
+      "ext_rating": 2.6,
+      "top_rating": 2.6,
+      "rating_src": {
+        "github_stars": 10
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Various solitaire games implemented in HTML. Works with touch and mouse.",
@@ -336,7 +402,13 @@
       "title_ar": "Ugh Guys",
       "title_en": "Ugh Guys",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/ugh-guys/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/ugh-guys/_cover.webp",
+      "ext_rating": 2.6,
+      "top_rating": 2.6,
+      "rating_src": {
+        "github_stars": 10
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A browser-based, StarCraft-style asymmetric RTS set in a mythic pre-flood world — Three.js + Vite, three factions, fog of war, pathfinding, and an AI opponent. 100% procedural, no external assets.",
@@ -363,7 +435,13 @@
       "title_ar": "Freiren The Funeral",
       "title_en": "Freiren The Funeral",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/freiren-the-funeral/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/freiren-the-funeral/_cover.webp",
+      "ext_rating": 2.4,
+      "top_rating": 2.4,
+      "rating_src": {
+        "github_stars": 8
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A fan-made browser RPG prototype inspired by Frieren: Beyond Journey’s End, built with HTML, CSS, and JavaScript.",
@@ -390,7 +468,13 @@
       "title_ar": "Material Snake",
       "title_en": "Material Snake",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/material-snake/_cover.png"
+      "poster_url": "https://khayal-control.pages.dev/games/material-snake/_cover.png",
+      "ext_rating": 2.5,
+      "top_rating": 2.5,
+      "rating_src": {
+        "github_stars": 9
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A TypeScript implementation of the popular game",
@@ -416,7 +500,13 @@
       "title_ar": "BubbleSpinner",
       "title_en": "BubbleSpinner",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/bubblespinner/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/bubblespinner/_cover.webp",
+      "ext_rating": 0.8,
+      "top_rating": 0.8,
+      "rating_src": {
+        "github_stars": 1
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Bubble Spinner on WeChat. Simple yet entertaining!",
@@ -443,7 +533,13 @@
       "title_ar": "Chinese Chess",
       "title_en": "Chinese Chess",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/chinese-chess/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/chinese-chess/_cover.webp",
+      "ext_rating": 0.8,
+      "top_rating": 0.8,
+      "rating_src": {
+        "github_stars": 1
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "中国象棋",
@@ -470,7 +566,13 @@
       "title_ar": "FruitShot",
       "title_en": "FruitShot",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/fruitshot/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/fruitshot/_cover.webp",
+      "ext_rating": 1.2,
+      "top_rating": 1.2,
+      "rating_src": {
+        "github_stars": 2
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "HTML5 Fruit shooting game",
@@ -498,7 +600,13 @@
       "title_ar": "Persia Game",
       "title_en": "Persia Game",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/persia-game/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/persia-game/_cover.webp",
+      "ext_rating": 0.0,
+      "top_rating": 0.0,
+      "rating_src": {
+        "github_stars": 0
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "An arcade shooter for the browser: five waves of angry animals, each named in Persian as it arrives, then a giant cat",
@@ -526,7 +634,13 @@
       "title_ar": "Very Simple Tetris Created By Copilot",
       "title_en": "Very Simple Tetris Created By Copilot",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/very-simple-tetris-created-by-copilot/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/very-simple-tetris-created-by-copilot/_cover.webp",
+      "ext_rating": 3.6,
+      "top_rating": 3.6,
+      "rating_src": {
+        "github_stars": 27
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "🎮 Tetris with AI vs AI mode, 8-bit sound, theme shop, replay sharing & more — zero dependencies PWA",
@@ -554,7 +668,13 @@
       "title_ar": "Javascript Xo Game",
       "title_en": "Javascript Xo Game",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/javascript-xo-game/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/javascript-xo-game/_cover.webp",
+      "ext_rating": 3.4,
+      "top_rating": 3.4,
+      "rating_src": {
+        "github_stars": 21
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "🎮 Tic-Tac-Toe (XO) — A classic game built with HTML 🌐, CSS 🎨, and JavaScript ⚙️. ✨ Features: 🧩 Responsive board 🖱️ Interactive gameplay 🏆 Win detection 🔁 Restart option",
@@ -582,7 +702,13 @@
       "title_ar": "MARIO",
       "title_en": "MARIO",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/mario/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/mario/_cover.webp",
+      "ext_rating": 3.5,
+      "top_rating": 3.5,
+      "rating_src": {
+        "github_stars": 23
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "An original retro-style browser platformer built with React, TypeScript, Vite, and Babylon.js.",
@@ -609,7 +735,13 @@
       "title_ar": "Debuff",
       "title_en": "Debuff",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/debuff/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/debuff/_cover.webp",
+      "ext_rating": 2.9,
+      "top_rating": 2.9,
+      "rating_src": {
+        "github_stars": 13
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Open-source framework for 2D browser games. It handles the boring bits so you can get to the fun part sooner.",
@@ -637,7 +769,13 @@
       "title_ar": "MineWorld",
       "title_en": "MineWorld",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/mineworld/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/mineworld/_cover.webp",
+      "ext_rating": 3.5,
+      "top_rating": 3.5,
+      "rating_src": {
+        "github_stars": 23
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "基于 Three.js 的3D像素风格方块世界探索游戏。使用原生 HTML + CSS + ES Module JavaScript 构建，无需构建步骤。支持桌面端（键鼠）和移动端（触控）。",
@@ -664,7 +802,13 @@
       "title_ar": "Minimax With Alpha Beta Pruning Chess AI",
       "title_en": "Minimax With Alpha Beta Pruning Chess AI",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/minimax-with-alpha-beta-pruning-chess-ai/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/minimax-with-alpha-beta-pruning-chess-ai/_cover.webp",
+      "ext_rating": 3.6,
+      "top_rating": 3.6,
+      "rating_src": {
+        "github_stars": 26
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "α-β 剪枝优化 Minimax 算法国际象棋 AI",
@@ -691,7 +835,13 @@
       "title_ar": "Mimstris",
       "title_en": "Mimstris",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/mimstris/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/mimstris/_cover.webp",
+      "ext_rating": 5.5,
+      "top_rating": 5.5,
+      "rating_src": {
+        "github_stars": 156
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A falling block puzzle game created using React and Redux.",
@@ -718,7 +868,13 @@
       "title_ar": "Plinksy",
       "title_en": "Plinksy",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/plinksy/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/plinksy/_cover.webp",
+      "ext_rating": 2.1,
+      "top_rating": 2.1,
+      "rating_src": {
+        "github_stars": 6
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "A sleek, modern take on the classic Plinko game featuring realistic physics, engaging betting mechanics, and a polished dark mode UI. Built with vanilla JavaScript and advanced CSS animations.",
@@ -746,7 +902,13 @@
       "title_ar": "PixelRPGRun",
       "title_en": "PixelRPGRun",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/pixelrpgrun/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/pixelrpgrun/_cover.webp",
+      "ext_rating": 1.9,
+      "top_rating": 1.9,
+      "rating_src": {
+        "github_stars": 5
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "An endless runner game with RPG elements — jump, collect coins, fight enemies, and trade with merchants!",
@@ -773,7 +935,13 @@
       "title_ar": "Js Capstone Endless Runner",
       "title_en": "Js Capstone Endless Runner",
       "app_rating": 0.0,
-      "poster_url": "https://khayal-control.pages.dev/games/js-capstone-endless-runner/_cover.webp"
+      "poster_url": "https://khayal-control.pages.dev/games/js-capstone-endless-runner/_cover.webp",
+      "ext_rating": 2.4,
+      "top_rating": 2.4,
+      "rating_src": {
+        "github_stars": 8
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "This project is an endless runner game made on js with phaser and webpack technologies.",
