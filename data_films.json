@@ -6,7 +6,13 @@
       "title_ar": "لا اعلم",
       "title_en": "Big Buck Bunny",
       "poster_url": "https://archive.org/services/img/BigBuckBunny_124",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 6.4,
+      "top_rating": 6.4,
+      "rating_src": {
+        "imdb": 6.4
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Big Buck Bunny is a comedy about a well-tempered rabbit \"Big Buck\", who finds his day spoiled by the rude actions of the forest bullies, three rodents. In the typical 1950ies cartoon tradition Big Buck then prepares for the rodents a comical revenge. The creative team for the movie were brought together by the Blender Institute from all over the world, including the USA, Denmark, Italy, Germany, the Netherlands, Belgium and Australia. The music has been composed by Jan Morgenstern, who also provided the sound track for the previous Blender production, \"Elephant's Dream\".",
@@ -30,7 +36,13 @@
       "title_ar": "هو",
       "title_en": "Health: Your Posture",
       "poster_url": "https://archive.org/services/img/HealthYo1953",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 4.5,
+      "top_rating": 4.5,
+      "rating_src": {
+        "imdb": 4.5
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Young girl's mirror image teaches her fundamentals of good posture.",
@@ -126,7 +138,14 @@
       "title_ar": "aaa",
       "title_en": "His Girl Friday",
       "poster_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/His_Girl_Friday.webm/500px-His_Girl_Friday.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 7.8,
+      "top_rating": 9.4,
+      "rating_src": {
+        "imdb": 7.8,
+        "mc": 9.4
+      },
+      "rating_at": "2026-12-05"
     },
     "details_scene": {
       "description": "Hilarious romantic comedy film directed by Howard Hawks starring Cary Grant and Rosalind Russell . Hildy Johnson (Russell) is a rough and tumble reporter looking to get out of the news racket by marrying and becoming a house wife after her divorce from newspaper publisher Walter Burns (Grant). Just when she is about to leave town with her husband-to-be the still lovesick, Walter drafts her to cover one final breaking news sensation. Along with plenty of laughs and fast paced dialog, this film provides a witty and cynical look at the news business.",
