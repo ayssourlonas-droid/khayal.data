@@ -1,6 +1,6 @@
 {
   "latest_version": "2.1.251",
-  "update_mode": "optional",
+  "update_mode": "forced",
   "download_url": "https://github.com/ayssourlonas-droid/Khayal.flutter/releases/download/v2.1.251/khayal.apk",
   "whatsapp_url": "",
   "support_email": "khayal24ya@gmail.com",
