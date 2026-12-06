@@ -6,6 +6,7 @@
   top_rating  = الشريط الأحمر : أعلى تقييم بلغه العمل في أي منصة مدعومة
                 (الأفلام: الأعلى بين IMDb وRotten Tomatoes وMetacritic ، الألعاب: GitHub فقط حالياً فيساوي الأصفر)
   rating_src  = الأرقام الخام التي اشتُقّت منها (للمراجعة)
+  rating_manual = true إن أدخل التقييم يدوياً من تطبيق المتحكم (فلا يستبدله السكربت)
   rating_at   = تاريخ آخر جلب (لا يُجلب العمل مجدداً قبل مرور 7 أيام، ما لم يُفرض FORCE=1)
 
 تحويل نجوم GitHub إلى تقييم من 10 (لوغاريتمي، لأن النجوم تتضاعف ولا تتدرج):
@@ -103,6 +104,9 @@ def main():
         key = (kind, rec.get("id"))
         if key in cache:
             return cache[key]
+        if main_scene.get("rating_manual"):   # أدخله صاحب المشروع يدوياً من المتحكم: لا يُستبدل
+            cache[key] = None
+            return None
         if not force and str(main_scene.get("rating_at", "")) >= cut and "ext_rating" in main_scene:
             cache[key] = None
             return None
