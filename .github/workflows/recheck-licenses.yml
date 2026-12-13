@@ -1,0 +1,44 @@
+name: إعادة فحص رخص الأفلام
+
+# يتحقق شهرياً من أن رخصة كل فيلم في archive.org لم تتغير ولم تُسحب المادة. ينبّه فقط ولا يحذف.
+on:
+  schedule:
+    - cron: "41 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "فحص كل الأفلام الآن (1)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recheck-licenses
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: فحص الرخص
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: python3 scripts/recheck_licenses.py
+      - name: حفظ إن تغيّر
+        run: |
+          if [ -n "$(git status --porcelain data_films.json stats/license_alerts.json)" ]; then
+            git config user.name "khayal-bot"
+            git config user.email "khayal-bot@users.noreply.github.com"
+            git add data_films.json stats/license_alerts.json
+            git commit -m "license recheck"
+            git pull --rebase origin main
+            git push
+          else
+            echo "لا تغيير"
+          fi
