@@ -55,7 +55,18 @@
       "license_url": "http://creativecommons.org/licenses/publicdomain/",
       "source_url": "https://archive.org/details/HealthYo1953",
       "audio_tracks": [],
-      "subtitle_tracks": [],
+      "subtitle_tracks": [
+        {
+          "lang": "en",
+          "title": "English (آلية)",
+          "url": "https://khayal-control.pages.dev/films/2/sub_en.srt"
+        },
+        {
+          "lang": "ar",
+          "title": "العربية (آلية)",
+          "url": "https://khayal-control.pages.dev/films/2/sub_ar.srt"
+        }
+      ],
       "background_url": "",
       "duration_min": 0,
       "category": ""
