@@ -1,9 +1,12 @@
 [
   {
-    "release_year": "",
-    "category_tags": [],
+    "release_year": "2008",
+    "category_tags": [
+      "animation",
+      "comedy"
+    ],
     "main_scene": {
-      "title_ar": "لا اعلم",
+      "title_ar": "أرنب كبير",
       "title_en": "Big Buck Bunny",
       "poster_url": "https://archive.org/services/img/BigBuckBunny_124",
       "app_rating": 0.0,
@@ -15,7 +18,7 @@
       "rating_at": "2026-12-05"
     },
     "details_scene": {
-      "description": "Big Buck Bunny is a comedy about a well-tempered rabbit \"Big Buck\", who finds his day spoiled by the rude actions of the forest bullies, three rodents. In the typical 1950ies cartoon tradition Big Buck then prepares for the rodents a comical revenge. The creative team for the movie were brought together by the Blender Institute from all over the world, including the USA, Denmark, Italy, Germany, the Netherlands, Belgium and Australia. The music has been composed by Jan Morgenstern, who also provided the sound track for the previous Blender production, \"Elephant's Dream\".",
+      "description": "حياة أرنب كبير عندما يلتقي بثلاثة قوارض متنمرة: فرانك، ورينكي، وجاميرا. تُسلي القوارض نفسها بمضايقة المخلوقات العاجزة برمي الفواكه والمكسرات والصخور عليها. بعد موت اثنتين من فراشات باني المفضلة، وهجوم شرس على أرنب كبير نفسه، يتخلى أرنب كبيرعن لطفه ويضع خطة معقدة للانتقام.",
       "video_url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
       "credit": "«Big Buck Bunny» — انا • CC BY 3.0 • http://creativecommons.org/licenses/by/3.0/",
       "license": "CC-BY-3.0",
@@ -24,8 +27,8 @@
       "audio_tracks": [],
       "subtitle_tracks": [],
       "background_url": "",
-      "duration_min": 0,
-      "category": ""
+      "duration_min": 8,
+      "category": "animation"
     },
     "id": 1
   },
