@@ -115,12 +115,33 @@
       "description": "From the official website : \"Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate aspect. Elephants Dream is the world’s first open movie, made entirely with open source graphics software such as Blender, and with all production files freely available to use...\" Included in the files are: 1080p and 360p sets of every frame of the movie in PNG format for re-compression or study Multiple FLAC encoded audio tracks (5.1 audio and a stereo 16-bit FLAC file) high-resolution and high definition encodings of the movie",
       "video_url": "https://archive.org/download/ElephantsDream/ed_1024.mp4",
       "duration_min": 11,
-      "credit": "Orange Open Movie Project Studio",
+      "credit": "Orange Open Movie Project Studio • تم التعديل: ترجمة آلية",
       "license": "CC-BY-3.0",
       "license_url": "http://creativecommons.org/licenses/by/3.0/us/",
       "source_url": "https://archive.org/details/ElephantsDream",
       "audio_tracks": [],
-      "subtitle_tracks": [],
+      "subtitle_tracks": [
+        {
+          "lang": "en",
+          "title": "English (آلية)",
+          "url": "https://khayal-control.pages.dev/films/4/sub_en.srt"
+        },
+        {
+          "lang": "ar",
+          "title": "العربية (آلية)",
+          "url": "https://khayal-control.pages.dev/films/4/sub_ar.srt"
+        },
+        {
+          "lang": "fr",
+          "title": "Français (آلية)",
+          "url": "https://khayal-control.pages.dev/films/4/sub_fr.srt"
+        },
+        {
+          "lang": "es",
+          "title": "Español (آلية)",
+          "url": "https://khayal-control.pages.dev/films/4/sub_es.srt"
+        }
+      ],
       "background_url": "",
       "category": "animation"
     },
