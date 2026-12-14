@@ -82,7 +82,14 @@
       "title_ar": "h",
       "title_en": "Safety Last!",
       "poster_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Safety_Last_%281923%29.webm/500px-Safety_Last_%281923%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 8.1,
+      "top_rating": 9.7,
+      "rating_src": {
+        "imdb": 8.1,
+        "rt": 9.7
+      },
+      "rating_at": "2026-12-14"
     },
     "details_scene": {
       "description": "Safety Last! is an American silent film by Fred C. Newmeyer starring Harold Lloyd .",
@@ -109,7 +116,13 @@
       "title_ar": "tt",
       "title_en": "Elephants Dream",
       "poster_url": "https://archive.org/services/img/ElephantsDream",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 5.6,
+      "top_rating": 5.6,
+      "rating_src": {
+        "imdb": 5.6
+      },
+      "rating_at": "2026-12-14"
     },
     "details_scene": {
       "description": "From the official website : \"Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate aspect. Elephants Dream is the world’s first open movie, made entirely with open source graphics software such as Blender, and with all production files freely available to use...\" Included in the files are: 1080p and 360p sets of every frame of the movie in PNG format for re-compression or study Multiple FLAC encoded audio tracks (5.1 audio and a stereo 16-bit FLAC file) high-resolution and high definition encodings of the movie",
