@@ -159,5 +159,31 @@
       "category": "animation"
     },
     "id": 4
+  },
+  {
+    "release_year": "1923",
+    "category_tags": [
+      "comedy"
+    ],
+    "main_scene": {
+      "title_ar": "Safety Last!",
+      "title_en": "Safety Last!",
+      "poster_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Safety_Last_%281923%29.webm/500px-Safety_Last_%281923%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "app_rating": 0.0
+    },
+    "details_scene": {
+      "description": "Safety Last! is an American silent film by Fred C. Newmeyer starring Harold Lloyd .",
+      "video_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Safety_Last_%281923%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "duration_min": 73,
+      "credit": "Fred C. Newmeyer and Sam Taylor",
+      "license": "PUBLIC-DOMAIN",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASafety_Last_(1923).webm",
+      "audio_tracks": [],
+      "subtitle_tracks": [],
+      "background_url": "",
+      "category": "comedy"
+    },
+    "id": 5
   }
 ]
