@@ -169,7 +169,14 @@
       "title_ar": "Safety Last!",
       "title_en": "Safety Last!",
       "poster_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Safety_Last_%281923%29.webm/500px-Safety_Last_%281923%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-      "app_rating": 0.0
+      "app_rating": 0.0,
+      "ext_rating": 8.1,
+      "top_rating": 9.7,
+      "rating_src": {
+        "imdb": 8.1,
+        "rt": 9.7
+      },
+      "rating_at": "2026-12-17"
     },
     "details_scene": {
       "description": "Safety Last! is an American silent film by Fred C. Newmeyer starring Harold Lloyd .",
